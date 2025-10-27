@@ -2,7 +2,6 @@ package com.unclekostya.cookify.presentation.recipes
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,8 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -33,15 +30,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
 import com.unclekostya.cookify.R
 
 @Composable
-fun RecipeScreen(modifier: Modifier = Modifier){
-    val viewModel: RecipeViewModel = viewModel()
+fun RecipesScreen(
+    navController: NavController,
+    sharedViewModel: SharedRecipeViewModel,
+    modifier: Modifier = Modifier
+){
+    val viewModel: RecipesViewModel = viewModel()
     val recipes = viewModel.recipes.value
-    val countOfRecipes = viewModel.recipe.value
-
 
     Column(
         modifier = modifier
@@ -50,6 +50,7 @@ fun RecipeScreen(modifier: Modifier = Modifier){
             .verticalScroll(rememberScrollState())
     ) {
         var ingredients by remember { mutableStateOf("") }
+
         Text(
             text = stringResource(R.string.ui_component_hint_for_textfield),
             fontSize = 16.sp,
@@ -82,13 +83,15 @@ fun RecipeScreen(modifier: Modifier = Modifier){
                 text = "Find recipes"
             )
         }
+
         recipes.forEach { item ->
             Card(
                 modifier = modifier
                     .fillMaxWidth()
                     .padding(12.dp)
                     .clickable(onClick = {
-
+                        sharedViewModel.selectedRecipe = item
+                        navController.navigate("recipe")
                     })
 
             ) {

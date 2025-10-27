@@ -1,15 +1,13 @@
 package com.unclekostya.cookify.presentation.recipes
 
-import android.service.notification.NotificationListenerService
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.unclekostya.cookify.data.remote.RecipeInstance
 import com.unclekostya.cookify.data.remote.RecipeResponse
 import kotlinx.coroutines.launch
-import retrofit2.Retrofit
 
-class RecipeViewModel : ViewModel() {
+class RecipesViewModel : ViewModel() {
     val recipe = mutableStateOf("Fetching recipes...")
     val recipes = mutableStateOf<List<RecipeResponse>>(emptyList())
 

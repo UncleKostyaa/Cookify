@@ -17,3 +17,12 @@ data class Ingredients(
     @SerializedName("unit") val unit: String?,
     @SerializedName("image") val imageUrl: String?
 )
+
+data class InstructionResponse(
+    @SerializedName("steps") val steps: List<Step?>
+)
+
+data class Step(
+    @SerializedName("number") val number: Int?,
+    @SerializedName("step") val step: String?
+)

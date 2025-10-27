@@ -2,16 +2,25 @@ package com.unclekostya.cookify.data.remote
 
 import com.unclekostya.cookify.BuildConfig
 import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface RecipeService {
 
 
     @GET("findByIngredients")
     suspend fun getByIngredients(
-        @retrofit2.http.Header("x-api-key") apiKey: String = BuildConfig.SPOONACULAR_API_KEY,
-        @retrofit2.http.Query("ingredients") ingredients : String,
-        @retrofit2.http.Query("number") number: Int,
-        @retrofit2.http.Query("ranking")ranking: Int,
-        @retrofit2.http.Query("ignorePantry")ignorePantry: Boolean
+        @Header("x-api-key") apiKey: String = BuildConfig.SPOONACULAR_API_KEY,
+        @Query("ingredients") ingredients : String,
+        @Query("number") number: Int,
+        @Query("ranking")ranking: Int,
+        @Query("ignorePantry")ignorePantry: Boolean
     ) : List<RecipeResponse>
+
+    @GET("{id}/analyzedInstructions")
+    suspend fun getAnalyzedInstructions(
+        @Path("id") recipeId: Int,
+        @Header("x-api-key") apiKey: String = BuildConfig.SPOONACULAR_API_KEY
+    ) : List<InstructionResponse>
 }

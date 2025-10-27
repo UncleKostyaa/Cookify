@@ -17,8 +17,9 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.rememberNavController
 import com.unclekostya.cookify.R
-import com.unclekostya.cookify.presentation.recipes.RecipeScreen
+import com.unclekostya.cookify.presentation.navigation.NavGraph
 import com.unclekostya.cookify.ui.theme.CookifyTheme
 
 
@@ -33,6 +34,7 @@ class MainActivity : ComponentActivity() {
                 val caprasimoRegularFamily = FontFamily(
                     Font(R.font.caprasimo_regular, FontWeight.Bold)
                 )
+                val navController = rememberNavController()
                 Scaffold(
                     topBar = {
                         CenterAlignedTopAppBar(
@@ -54,7 +56,9 @@ class MainActivity : ComponentActivity() {
                     Surface(modifier = Modifier
                         .padding(innerPadding)
                     ) {
-                        RecipeScreen()
+                        NavGraph(
+                            navController = navController
+                        )
                     }
                 }
 
