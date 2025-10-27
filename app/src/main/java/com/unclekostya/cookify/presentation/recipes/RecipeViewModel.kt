@@ -13,9 +13,9 @@ class RecipeViewModel : ViewModel() {
     val recipe = mutableStateOf("Fetching recipes...")
     val recipes = mutableStateOf<List<RecipeResponse>>(emptyList())
 
-    init {
-        fetchRecipe("apple", 5, 1, true)
-    }
+//    init {
+//        fetchRecipe("apple", 5, 1, true)
+//    }
 
     fun fetchRecipe(
         ingredients: String,

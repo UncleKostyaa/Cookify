@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Cookify</string>
+    <string name="ui_component_hint_for_textfield">Write ingredients that you have for cooking (separated by comma): </string>
 </resources>
